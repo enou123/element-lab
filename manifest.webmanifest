@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "元素のふしぎ",
+  "short_name": "元素のふしぎ",
+  "description": "電子で学ぶ周期表",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#122944",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
