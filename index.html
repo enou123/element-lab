@@ -19,6 +19,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 14px 100px}.eyebrow{font-size:1
 .bond-stage{font-size:16px;text-align:center;font-weight:800;color:#195f8b;margin-top:12px}.electron-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:4px 0 12px}.electron-count{background:#f5f9fc;border:1px solid #c5dae7;border-radius:10px;padding:9px 10px;text-align:center;line-height:1.4;font-size:14px}.electron-count strong{display:block;font-size:22px;color:#174d72}.electron-count small{display:block;color:#536b7c;font-size:12px}.electron-count .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.outer-ring{stroke:#bfd3e1;stroke-width:1.3;stroke-dasharray:4 4;fill:none}.valence-dot{stroke:white;stroke-width:1.3}.shared-dot{stroke:white;stroke-width:1.2;animation:shareMove 1.65s cubic-bezier(.2,.6,.4,1) both}.shared-zone{fill:#fff1cd;stroke:#ddae42;stroke-width:1;stroke-dasharray:3 3;animation:sharedAppear 1.65s both}.molecule-link{animation:sharedAppear 1.65s both}@keyframes shareMove{0%,15%{transform:translate(var(--dx),var(--dy))}85%,100%{transform:translate(0,0)}}@keyframes sharedAppear{0%,55%{opacity:0}100%{opacity:1}}@media(max-width:370px){.electron-counts{grid-template-columns:1fr 1fr;gap:5px}.electron-count{padding:6px 4px;font-size:12px}.electron-count strong{font-size:19px}}
 
 .salt-attract{animation:sharedAppear 1.65s both}.transfer-moving{animation:shareMove 1.65s cubic-bezier(.2,.6,.4,1) both}.transfer-electron{stroke:#fff;stroke-width:1.4}
+
+.shell-rule{margin:8px 0 5px;padding:9px 12px;background:#eef6fb;border-radius:10px;color:#234a65;font-size:14px;text-align:center;line-height:1.6}.shell-rule b{font-weight:800}.shell-legend{display:flex;gap:14px;align-items:center;justify-content:center;font-size:12px;color:#536b7c;margin:8px 0 0}.shell-legend span{display:inline-flex;gap:4px;align-items:center}.inner-swatch,.outer-swatch{width:14px;height:14px;border-radius:50%;display:inline-block}.inner-swatch{border:1.5px solid #93a5b1;background:#e7ebee}.outer-swatch{border:1.5px dashed #3180a7;background:#eff7fc}.inner-ring{fill:none;stroke:#9fadb6;stroke-width:1.15}.inner-electron{fill:#8c9eaa;stroke:#fff;stroke-width:0.7}.shell-level{font-weight:800;color:#195f8b;display:block;font-size:14px;margin-top:4px}.lower-level{font-size:12px!important;color:#657580!important;margin-top:3px}.outer-ring{stroke:#83b3d0;stroke-width:1.5}
 </style>
 </head>
 <body>
@@ -35,9 +37,9 @@ main{max-width:1120px;margin:0 auto;padding:16px 14px 100px}.eyebrow{font-size:1
 <section class="card"><h2 class="section-title">電子のマンション<span>電子が入る「部屋」を階ごとに表示</span></h2><div class="rooms" id="rooms"></div><div class="change" id="change"></div><p id="roomNote" class="explain"></p><details><summary>部屋の名前と順番</summary><p class="explain">sは2個、pは6個、dは10個まで入れます。電子は階数よりエネルギーの低い場所から入るのが基本です。第4周期では4s → 3d → 4pの順が目安。ただしCr・Cuなどは電子配置の例外があります。</p></details></section>
 </div>
 <section class="card full"><h2 class="section-title">周期表を作っていこう<span>マスをタップすれば、どの元素にも移動できます。</span></h2><div class="legend"><span class="s">s：最初の2列</span><span class="d">d：真ん中の10列</span><span class="p">p：最後の6列</span></div><div class="table-scroll" id="tableScroll"><div id="table" class="ptable" aria-label="第1周期から第4周期の周期表"></div></div><p class="hint">スマホでは左右にスクロールできます。</p><div class="concepts" style="margin-top:14px"><div class="concept"><b>縦の列：族</b><p>化学的な性質が似た仲間。典型元素では最外殻電子の数が似ています。</p></div><div class="concept"><b>横の列：周期</b><p>原子番号順。電子が入っている一番外側の殻の番号が基本になります。</p></div></div></section>
-<section class="card" aria-labelledby="bondTitle"><h2 class="section-title" id="bondTitle">身近な化学：原子の結びつき<span>好きな物質を選んで、電子の動きを見てみよう。</span></h2><div class="molecule-select"><label for="moleculeSelect">物質を選ぶ</label><select id="moleculeSelect"><option value="salt">食塩（NaCl）</option><option value="water">水（H₂O）</option><option value="co2">二酸化炭素（CO₂）</option><option value="oxygen">酸素（O₂）</option><option value="nitrogen">窒素（N₂）</option><option value="methane">メタン（CH₄）</option></select></div><div class="bond-label"><span id="bondKind"></span><strong id="bondFormula"></strong></div><p id="bondIntro" class="bond-intro"></p><div id="bondStage" class="bond-stage" aria-live="polite"></div><div id="moleculeDiagram" class="molecule-diagram"></div><div id="electronCounts" class="electron-counts" aria-live="polite"></div><p class="molecule-note">外側の電子の模式図。色は電子がどの原子から来たかを示します。実際の電子の動きや距離とは異なります。</p><button class="btn primary" id="bondBtn" style="width:100%"></button><p id="bondText" class="fact" aria-live="polite"></p><div id="bondCompare" class="bond-compare"></div></section>
+<section class="card" aria-labelledby="bondTitle"><h2 class="section-title" id="bondTitle">身近な化学：原子の結びつき<span>好きな物質を選んで、電子の動きを見てみよう。</span></h2><div class="molecule-select"><label for="moleculeSelect">物質を選ぶ</label><select id="moleculeSelect"><option value="salt">食塩（NaCl）</option><option value="water">水（H₂O）</option><option value="co2">二酸化炭素（CO₂）</option><option value="oxygen">酸素（O₂）</option><option value="nitrogen">窒素（N₂）</option><option value="methane">メタン（CH₄）</option></select></div><div class="bond-label"><span id="bondKind"></span><strong id="bondFormula"></strong></div><p id="bondIntro" class="bond-intro"></p><div id="bondStage" class="bond-stage" aria-live="polite"></div><div id="shellRule" class="shell-rule"></div><div class="shell-legend"><span><i class="inner-swatch"></i> 内側の階</span><span><i class="outer-swatch"></i> 一番外側の階</span></div><div id="moleculeDiagram" class="molecule-diagram"></div><div id="electronCounts" class="electron-counts" aria-live="polite"></div><p class="molecule-note">電子殻（階）の模式図。灰色は内側、色付きの点は結合に関係する電子。実際の電子の動きや距離とは異なります。</p><button class="btn primary" id="bondBtn" style="width:100%"></button><p id="bondText" class="fact" aria-live="polite"></p><div id="bondCompare" class="bond-compare"></div></section>
 <section class="card quiz"><h2 class="section-title">今日のちょこっとクイズ</h2><p id="question" style="margin:0 0 12px;font-weight:bold"></p><div id="options" class="opts"></div><p class="quiz-feedback" id="feedback" aria-live="polite"></p><button class="btn" id="nextQ" style="width:100%">次の問題</button></section>
-<footer class="footer">元素のふしぎ v0.4 · 1〜36元素<br>中性原子の基底状態を学習用に模式化しています。</footer>
+<footer class="footer">元素のふしぎ v0.5 · 1〜36元素<br>中性原子の基底状態を学習用に模式化しています。</footer>
 </main>
 <nav class="controls" aria-label="再生操作"><div class="controls-inner"><button class="btn" id="prev">◀ 前へ</button><button class="btn play" id="play">▶ 再生</button><button class="btn primary" id="next">次へ ▶</button><span id="counter" class="counter">1 / 36</span></div></nav>
 <script>
@@ -115,21 +117,31 @@ const bondExamples={
  methane:{formula:'CH₄',name:'メタン',kind:'共有結合',intro:'炭素（C）1個の周りに、水素（H）4個が結びつきます。',before:'炭素は外側に電子が4個、水素はそれぞれ1個ずつあります。',after:'4つのC–H結合で、それぞれ電子1組を共有します。実際には水素が立体的に並んだ正四面体形です。',action:'電子を共有してメタン分子を作る',compare:'<b>単結合：</b>電子1組を共有する結合。画面では平面に描いていますが、メタンは立体的な分子です。',atoms:[['C',160,100,4],['H',160,29,1],['H',49,100,1],['H',271,100,1],['H',160,171,1]],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]}
 };
 let bondJoined=false;
+function closedShell(cx,cy,r,n,phase=0){
+ let s=svgTag('circle',{cx,cy,r,class:'inner-ring'});
+ for(let j=0;j<n;j++){const t=phase+2*Math.PI*j/n;s+=svgTag('circle',{cx:cx+r*Math.cos(t),cy:cy+r*Math.sin(t),r:n===2?2.9:3,class:'inner-electron'});}
+ return s;
+}
+function shellRule(d,joined){
+ if(d===bondExamples.salt)return joined?'Naは3階の電子を失い、<b>2階が一番外側（8個）</b>に。Clは3階が8個になります。':'Na・Clは3階まで電子を持ちます。1階は2個、2階は8個で埋まっています。';
+ const hasH=d.atoms.some(a=>a[0]==='H');
+ return hasH?'<b>水素の1階は2個で満室。</b> 炭素・酸素などの2階は8個で安定しやすくなります。':'<b>1階はすでに2個。</b> 今回の原子は2階が一番外側で、8個で安定しやすくなります。';
+}
 function drawSalt(joined){
  const na=76,cl=244,y=104,outer=49,inner=33,clRing=42;
  const orange='#c7691c',blue='#177bb0';
  let s='';
  // Explicitly draw Na's underlying shell: it becomes the outermost shell when Na loses its electron.
- s+=svgTag('circle',{cx:na,cy:y,r:inner,class:'outer-ring'});
+ s+=closedShell(na,y,20,2,Math.PI/2);s+=closedShell(cl,y,17,2,Math.PI/2);s+=closedShell(cl,y,29,8,Math.PI/8);s+=svgTag('circle',{cx:na,cy:y,r:inner,class:joined?'outer-ring':'inner-ring'});
  if(!joined)s+=svgTag('circle',{cx:na,cy:y,r:outer,class:'outer-ring'});
  s+=svgTag('circle',{cx:cl,cy:y,r:clRing,class:'outer-ring'});
- s+=svgTag('circle',{cx:na,cy:y,r:22,class:'molecule-atom'+(joined?' joined':'')});
- s+=svgTag('circle',{cx:cl,cy:y,r:25,class:'molecule-atom'+(joined?' joined':'')});
- s+=svgTag('text',{x:na,y:y+5,'text-anchor':'middle',fill:'#19324a','font-size':18,'font-weight':800},joined?'Na⁺':'Na');
- s+=svgTag('text',{x:cl,y:y+6,'text-anchor':'middle',fill:'#19324a','font-size':20,'font-weight':800},joined?'Cl⁻':'Cl');
+ s+=svgTag('circle',{cx:na,cy:y,r:12,class:'molecule-atom'+(joined?' joined':'')});
+ s+=svgTag('circle',{cx:cl,cy:y,r:11,class:'molecule-atom'+(joined?' joined':'')});
+ s+=svgTag('text',{x:na,y:y+4,'text-anchor':'middle',fill:'#19324a','font-size':12,'font-weight':800},joined?'Na⁺':'Na');
+ s+=svgTag('text',{x:cl,y:y+4,'text-anchor':'middle',fill:'#19324a','font-size':12,'font-weight':800},joined?'Cl⁻':'Cl');
  for(let i=0;i<8;i++){
    let a=-Math.PI/2+i*Math.PI/4;
-   s+=svgTag('circle',{cx:na+inner*Math.cos(a),cy:y+inner*Math.sin(a),r:4.6,fill:orange,opacity:joined?1:.38,class:'valence-dot na-inner-dot'});
+   s+=svgTag('circle',{cx:na+inner*Math.cos(a),cy:y+inner*Math.sin(a),r:4.6,fill:joined?orange:'#8c9eaa',opacity:1,class:'valence-dot na-inner-dot'});
  }
  // Chlorine has 7 outer electrons: the vacant position faces Na.
  for(let i=0;i<8;i++){if(i===0)continue;const a=Math.PI+i*Math.PI/4;
@@ -146,11 +158,11 @@ function drawSalt(joined){
    s+=svgTag('text',{x:160,y:77,'text-anchor':'middle',fill:'#286247','font-size':12,'font-weight':700,class:'salt-attract'},'＋と－が引き合う');
    s+=svgTag('text',{x:160,y:111,'text-anchor':'middle',fill:'#397ea7','font-size':20,class:'salt-attract'},'↔');
  }
- s+=svgTag('text',{x:na,y:169,'text-anchor':'middle',fill:'#536b7c','font-size':13},joined?'2・8':'2・8・1');
- s+=svgTag('text',{x:cl,y:169,'text-anchor':'middle',fill:'#536b7c','font-size':13},joined?'2・8・8':'2・8・7');
+ s+=svgTag('text',{x:na,y:169,'text-anchor':'middle',fill:'#536b7c','font-size':9.5},joined?'1階 2・2階 8':'1階 2・2階 8・3階 1');
+ s+=svgTag('text',{x:cl,y:169,'text-anchor':'middle',fill:'#536b7c','font-size':9.5},joined?'1階 2・2階 8・3階 8':'1階 2・2階 8・3階 7');
  s+=svgTag('text',{x:na,y:190,'text-anchor':'middle',fill:'#994e18','font-size':12,'font-weight':700},joined?'内側の殻が外側に':'外側に1個');
  s+=svgTag('text',{x:cl,y:190,'text-anchor':'middle',fill:'#165c87','font-size':12,'font-weight':700},joined?'外側に8個':'外側に7個');
- s+=svgTag('text',{x:160,y:222,'text-anchor':'middle',fill:'#536b7c','font-size':12},joined?'電子はClの外側に移り、共有はしない':'薄い丸はNaの一つ内側の電子');
+ s+=svgTag('text',{x:160,y:222,'text-anchor':'middle',fill:'#536b7c','font-size':12},joined?'電子はClの外側に移り、共有はしない':'灰色の点は内側の階の電子');
  return '<svg viewBox="-5 -4 330 250" role="img" aria-label="食塩の'+(joined?'結合後の電子の模式図':'結合前の外側の電子の模式図')+'">'+s+'</svg>';
 }
 const electronColors=['#c7691c','#177bb0','#238065','#8f4bac','#b54c55'];
@@ -202,8 +214,9 @@ function bondDraw(joined){
  }
  for(const z of atoms){
   s+=svgTag('circle',{cx:z.x,cy:z.y,r:ring,class:'outer-ring'});
-  s+=svgTag('circle',{cx:z.x,cy:z.y,r:radius,class:'molecule-atom'+(joined?' joined':'')});
-  s+=svgTag('text',{x:z.x,y:z.y+6,'text-anchor':'middle',fill:'#19324a','font-size':radius===18?17:22,'font-weight':800},z.sym);
+  if(z.sym!=='H')s+=closedShell(z.x,z.y,18,2,Math.PI/2);
+  s+=svgTag('circle',{cx:z.x,cy:z.y,r:11,class:'molecule-atom'+(joined?' joined':'')});
+  s+=svgTag('text',{x:z.x,y:z.y+5,'text-anchor':'middle',fill:'#19324a','font-size':15,'font-weight':800},z.sym);
   for(const p of z.own)s+=svgTag('circle',{cx:p.x,cy:p.y,r:5,fill:z.color,class:'valence-dot'});
  }
  for(const e of shares){
@@ -213,17 +226,17 @@ function bondDraw(joined){
  return '<svg viewBox="-5 -4 330 250" role="img" aria-label="'+d.name+'の'+(joined?'結合後の電子の模式図':'結合前の外側の電子の模式図')+'">'+s+'</svg>';
 }
 function countDraw(d,joined){
- if(d===bondExamples.salt)return '<div class="electron-count">ナトリウム（Na）<strong>'+(joined?'8個':'1個')+'</strong><small>'+(joined?'1個手放す・内側の殻が外側に':'外側の電子')+'</small></div><div class="electron-count">塩素（Cl）<strong>'+(joined?'8個':'7個')+'</strong><small>'+(joined?'Naから1個受け取る':'外側の電子')+'</small></div>';
+ if(d===bondExamples.salt)return '<div class="electron-count">ナトリウム（Na）<span class="shell-level">'+(joined?'2階（最外殻）':'3階（最外殻）')+'</span><strong>'+(joined?'8個':'1個')+'</strong><small>'+(joined?'1個手放す・内側の殻が外側に':'あと1個を手放す')+'</small><small class="lower-level">'+(joined?'1階：2個 ／ 3階：0個':'1階：2個 ／ 2階：8個')+'</small></div><div class="electron-count">塩素（Cl）<span class="shell-level">3階（最外殻）</span><strong>'+(joined?'8個':'7個')+'</strong><small>'+(joined?'Naから1個受け取る':'あと1個で8個')+'</small><small class="lower-level">1階：2個 ／ 2階：8個</small></div>';
  const {atoms}=moleculeModel(d);
  return atoms.map((z,i)=>{
-   const occ=z.count+z.contrib.length, name=z.sym+(atoms.filter(a=>a.sym===z.sym).length>1?' '+(atoms.slice(0,i+1).filter(a=>a.sym===z.sym).length):'');
-   return '<div class="electron-count"><span class="dot" style="background:'+z.color+'"></span>'+name+' の周り<strong>'+(joined?occ:z.count)+'個'+(joined?' ✓':'')+'</strong><small>'+(joined?z.own.length+'個（自分だけ）＋'+z.contrib.length*2+'個（共有）':'外側にある電子')+'</small></div>';
+   const occ=z.count+z.contrib.length, name=z.sym+(atoms.filter(a=>a.sym===z.sym).length>1?' '+(atoms.slice(0,i+1).filter(a=>a.sym===z.sym).length):''),isH=z.sym==='H',goal=isH?2:8;
+   return '<div class="electron-count"><span class="dot" style="background:'+z.color+'"></span>'+name+' の周り<span class="shell-level">'+(isH?'1階':'2階')+'（最外殻）</span><strong>'+(joined?occ:z.count)+'個'+(joined?' ✓':'')+'</strong><small>'+(joined?z.own.length+'個（自分だけ）＋'+z.contrib.length*2+'個（共有）':'あと'+(goal-z.count)+'個で満室')+'</small><small class="lower-level">'+(isH?'1階は最大2個':'1階：2個（満室）')+'</small></div>';
  }).join('');
 }
 function updateBond(joined=false){
  bondJoined=joined;const d=bondExamples[$('moleculeSelect').value]||bondExamples.salt;
  $('bondKind').textContent=d.kind;$('bondFormula').textContent=d.formula;$('bondIntro').textContent=d.intro;
- $('moleculeDiagram').innerHTML=bondDraw(joined);$('bondStage').textContent=joined?(d===bondExamples.salt?'② イオンになって引き合う':'② 電子を共有できた！'):'① 結合前：それぞれの電子を数えよう';$('electronCounts').innerHTML=countDraw(d,joined);
+ $('moleculeDiagram').innerHTML=bondDraw(joined);$('shellRule').innerHTML=shellRule(d,joined);$('bondStage').textContent=joined?(d===bondExamples.salt?'② イオンになって引き合う':'② 電子を共有できた！'):'① 結合前：それぞれの電子を数えよう';$('electronCounts').innerHTML=countDraw(d,joined);
  $('bondBtn').textContent=joined?'もう一度見る':d.action;
  $('bondText').textContent=joined?d.after:d.before;
  $('bondCompare').innerHTML=d.compare;
